@@ -15,7 +15,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    # LLM Provider
+    # LLM-Provider
     GOOGLE_API_KEY: str
     LLM_MODEL: str = "gemini-2.5-flash"
     OPENAI_API_KEY: Optional[str] = None
