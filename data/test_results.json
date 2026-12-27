@@ -1,0 +1,173 @@
+[
+  {
+    "label": "Happy Path (Success Trace)",
+    "session_id": "test-happy-00",
+    "customer": "Vamsi",
+    "dtmf_key": "1",
+    "visit_status": "confirmed",
+    "handoff_to_human": false,
+    "priority": "normal",
+    "backfilled_customer": null,
+    "reason": "Confirmed visit booked for 09:00-11:00 with technician 1.",
+    "extracted_data": {
+      "detected_language": "en",
+      "intent": "confirm_details",
+      "appliance_problem": "AC is not cooling at all",
+      "address_landmark": "Near Metro Station",
+      "preferred_time_slot": "09:00-11:00",
+      "raw_time_preference": null,
+      "is_ambiguous": false,
+      "is_urgent": false,
+      "question_for_faq": null,
+      "one_line_summary": "Customer confirmed the 09:00-11:00 slot for an AC not cooling, with landmark near Metro Station."
+    }
+  },
+  {
+    "label": "Case 1: Presses 7 (Invalid Key)",
+    "session_id": "test-case-01",
+    "customer": "Neha Gupta",
+    "dtmf_key": "7",
+    "visit_status": "needs_human",
+    "handoff_to_human": true,
+    "priority": "normal",
+    "backfilled_customer": null,
+    "reason": "Customer pressed invalid DTMF key '7'.",
+    "extracted_data": null
+  },
+  {
+    "label": "Case 2: Does not answer",
+    "session_id": "test-case-02",
+    "customer": "Rohan Mehta",
+    "dtmf_key": null,
+    "visit_status": "no_answer",
+    "handoff_to_human": false,
+    "priority": "normal",
+    "backfilled_customer": null,
+    "reason": "No answer on attempt 1; slot held for retry.",
+    "extracted_data": null
+  },
+  {
+    "label": "Case 3: Presses 1, then 'will not be home'",
+    "session_id": "test-case-03",
+    "customer": "Jagadheesh",
+    "dtmf_key": "1",
+    "visit_status": "cancelled",
+    "handoff_to_human": false,
+    "priority": "normal",
+    "backfilled_customer": "Pooja Sharma",
+    "reason": "Slot 11:00-13:00 freed (cancelled); backfilled with waitlist customer Pooja Sharma.",
+    "extracted_data": {
+      "detected_language": "en",
+      "intent": "cancel_override",
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_time_slot": null,
+      "raw_time_preference": null,
+      "is_ambiguous": false,
+      "is_urgent": false,
+      "question_for_faq": null,
+      "one_line_summary": "Customer stated they will not be home tomorrow, overriding previous confirmation."
+    }
+  },
+  {
+    "label": "Case 4: Vague time ('after lunch, maybe')",
+    "session_id": "test-case-04",
+    "customer": "Kavita Reddy",
+    "dtmf_key": "3",
+    "visit_status": "needs_human",
+    "handoff_to_human": true,
+    "priority": "normal",
+    "backfilled_customer": null,
+    "reason": "Ambiguous time preference ('after lunch, maybe'); escalated to human for clarification.",
+    "extracted_data": {
+      "detected_language": "en",
+      "intent": "unclear",
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_time_slot": null,
+      "raw_time_preference": "after lunch, maybe",
+      "is_ambiguous": true,
+      "is_urgent": false,
+      "question_for_faq": null,
+      "one_line_summary": "Customer gave a vague time preference of after lunch."
+    }
+  },
+  {
+    "label": "Case 5: Asks for a slot that is already full",
+    "session_id": "test-case-05",
+    "customer": "Meera Iyer",
+    "dtmf_key": "3",
+    "visit_status": "needs_human",
+    "handoff_to_human": true,
+    "priority": "normal",
+    "backfilled_customer": null,
+    "reason": "Requested slot 09:00-11:00 is already full for technician 1; escalated to human.",
+    "extracted_data": {
+      "detected_language": "en",
+      "intent": "reschedule",
+      "appliance_problem": "AC servicing",
+      "address_landmark": null,
+      "preferred_time_slot": "09:00-11:00",
+      "raw_time_preference": "09:00-11:00",
+      "is_ambiguous": false,
+      "is_urgent": false,
+      "question_for_faq": null,
+      "one_line_summary": "Customer requested to reschedule AC servicing to tomorrow in the 09:00-11:00 slot."
+    }
+  },
+  {
+    "label": "Case 6: Reports a burning smell",
+    "session_id": "test-case-06",
+    "customer": "Deepak Joshi",
+    "dtmf_key": "1",
+    "visit_status": "urgent_handoff",
+    "handoff_to_human": true,
+    "priority": "urgent",
+    "backfilled_customer": null,
+    "reason": "Safety hazard reported (burning smell/smoke/spark); escalated immediately.",
+    "extracted_data": {
+      "intent": "urgent_safety",
+      "is_urgent": true,
+      "appliance_problem": "There is a burning smell coming from the microwave when we turn it on.",
+      "one_line_summary": "Safety hazard reported (burning smell/smoke/spark); escalated immediately."
+    }
+  },
+  {
+    "label": "Case 7: Asks unknown repair cost (RAG miss)",
+    "session_id": "test-case-07",
+    "customer": "Sunita Devi",
+    "dtmf_key": "1",
+    "visit_status": "needs_human",
+    "handoff_to_human": true,
+    "priority": "normal",
+    "backfilled_customer": null,
+    "reason": "FAQ did not cover customer question ('How much will the repair cost?'); escalated to human.",
+    "extracted_data": {
+      "detected_language": "en",
+      "intent": "faq_question",
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_time_slot": null,
+      "raw_time_preference": null,
+      "is_ambiguous": false,
+      "is_urgent": false,
+      "question_for_faq": "How much will the repair cost?",
+      "one_line_summary": "The customer is asking about the repair cost."
+    }
+  },
+  {
+    "label": "Case 8: 'Do not call me again' (DND)",
+    "session_id": "test-case-08",
+    "customer": "Harsha",
+    "dtmf_key": "1",
+    "visit_status": "dnd",
+    "handoff_to_human": false,
+    "priority": "normal",
+    "backfilled_customer": "Nikhil Das",
+    "reason": "Slot 14:00-16:00 freed (dnd); backfilled with waitlist customer Nikhil Das.",
+    "extracted_data": {
+      "intent": "dnd_opt_out",
+      "one_line_summary": "Customer requested Do-Not-Call; number opted out."
+    }
+  }
+]

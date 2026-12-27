@@ -17,7 +17,7 @@ class Settings(BaseSettings):
 
     # LLM-Provider
     GOOGLE_API_KEY: str
-    LLM_MODEL: str = "gemini-2.5-flash"
+    LLM_MODEL: str = "gemini-3.5-flash-lite"
     OPENAI_API_KEY: Optional[str] = None
 
     # LangSmith Tracing
@@ -28,8 +28,11 @@ class Settings(BaseSettings):
 
     # Databases
     POSTGRES_URI: str
+    POSTGRES_POOL_MIN: int = 1
+    POSTGRES_POOL_MAX: int = 10
     MONGO_URI: str
     MONGO_DB: str = "fixflow"
+    MONGO_POOL_MAX: int = 10
 
     # RAG (Chroma)
     CHROMA_PERSIST_DIR: Path = Field(default=Path("./data/chroma_db"))
